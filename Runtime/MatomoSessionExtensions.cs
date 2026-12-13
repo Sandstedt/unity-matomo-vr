@@ -21,6 +21,7 @@ namespace Lumpn.Matomo
                 { "res", string.Format("{0}x{1}", Screen.width, Screen.height)},
                 { "dimension1", SystemInfo.processorType},
                 { "dimension2", SystemInfo.graphicsDeviceName},
+                { "dimension3", Application.version},
             };
             
             return await session.Record("SystemInfo", 0f, parameters);
