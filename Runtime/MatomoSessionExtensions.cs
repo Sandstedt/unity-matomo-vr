@@ -11,7 +11,10 @@ namespace Lumpn.Matomo
 {
     public static class MatomoSessionExtensions
     {
-        public static async UniTask<bool> RecordSystemInfo(this MatomoSession session)
+        /// <param name="extraParameters">More parameters for the visit's first request, ex the game's own custom
+        /// dimensions. They replace a parameter of the same name</param>
+        public static async UniTask<bool> RecordSystemInfo(this MatomoSession session,
+            IReadOnlyDictionary<string, string> extraParameters = null)
         {
             var parameters = new Dictionary<string, string>
             {
@@ -23,7 +26,15 @@ namespace Lumpn.Matomo
                 { "dimension2", SystemInfo.graphicsDeviceName},
                 { "dimension3", Application.version},
             };
-            
+
+            if (extraParameters != null)
+            {
+                foreach (var parameter in extraParameters)
+                {
+                    parameters[parameter.Key] = parameter.Value;
+                }
+            }
+
             return await session.Record("SystemInfo", 0f, parameters);
         }
 
